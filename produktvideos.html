@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produktvideos für Social Media und Schaufenster | 7Hands Solution</title>
+  <meta name="description" content="Aus Ihren Produktfotos gestalten wir Werbevideos für Instagram, TikTok und Ihr Schaufenster. Entdecken Sie zwei Beispiele aus Schmuck und Mode.">
+  <link rel="canonical" href="https://7hands-solution.de/produktvideos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bringen Sie Ihre Produkte zum Leben | 7Hands Solution">
+  <meta property="og:description" content="Vom Schmuckfoto zum Werbespot, vom Outfit vor die Kamera. Zwei Produktfilme für Social Media und Schaufenster.">
+  <meta property="og:url" content="https://7hands-solution.de/produktvideos.html">
+  <meta property="og:image" content="https://7hands-solution.de/bilder/produktvideos.webp">
+  <meta property="og:image:alt" content="Ein Armband auf Samt und ein Mann vor seinem Spiegelbild im Schaufenster">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/produktvideos.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/"><img src="/monogram.svg" alt="">7Hands Solution</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/">Startseite</a><a href="/loesungen.html" aria-current="location">Lösungen</a><a href="/kontakt.html">Kontakt</a>
+    </nav>
+  </header>
+  <main class="showcase film-page">
+    <div class="film-layout">
+      <div class="film-intro">
+        <p class="kicker">Produktvideos</p>
+        <h1>Bringen Sie Ihre Produkte zum Leben.</h1>
+        <p>Aus Ihren Produktfotos gestalten wir kurze Werbefilme für Instagram, TikTok oder den Bildschirm in Ihrem Schaufenster.</p>
+        <a class="button" href="mailto:info@7hands-solution.de?subject=Anfrage%20zu%20einem%20Produktvideo">Produktvideo anfragen <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="film-gallery">
+        <figure>
+          <div class="film-player">
+            <video id="schmuckfilm" controls playsinline preload="none" width="720" height="1280" poster="/bilder/produktfilm-schmuck.webp"
+                   aria-labelledby="schmuck-titel" aria-describedby="schmuck-beschreibung">
+              <source src="/videos/produktfilm-schmuck.mp4" type="video/mp4">
+              <a href="/videos/produktfilm-schmuck.mp4">Schmuckfilm als MP4 öffnen</a>
+            </video>
+            <button type="button" class="film-play" aria-label="Schmuckfilm abspielen" aria-controls="schmuckfilm" hidden></button>
+          </div>
+          <figcaption>
+            <p class="kicker">Schmuck · 28 Sekunden</p>
+            <h2 id="schmuck-titel">Vom Foto ins Schmucketui</h2>
+            <p id="schmuck-beschreibung">Ein Handyfoto zeigt das Armband auf Holz. Im Film öffnet sich ein Etui, dann funkeln die roten Steine am Handgelenk.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="film-player">
+            <video id="modefilm" controls playsinline preload="none" width="720" height="1280" poster="/bilder/produktfilm-mode.webp"
+                   aria-labelledby="mode-titel" aria-describedby="mode-beschreibung">
+              <source src="/videos/produktfilm-mode.mp4" type="video/mp4">
+              <a href="/videos/produktfilm-mode.mp4">Modefilm als MP4 öffnen</a>
+            </video>
+            <button type="button" class="film-play" aria-label="Modefilm abspielen" aria-controls="modefilm" hidden></button>
+          </div>
+          <figcaption>
+            <p class="kicker">Mode · 12 Sekunden</p>
+            <h2 id="mode-titel">Ein Outfit geht spazieren</h2>
+            <p id="mode-beschreibung">Pullover, Schal und Hose laufen durch die Stadt. Mitten im Schritt erscheint ein Mann und betrachtet sich im Schaufenster.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </main>
+  <footer>7Hands Solution · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+  <script>
+    const films = document.querySelectorAll('.film-gallery video');
+    for (const film of films) {
+      const playButton = film.parentElement.querySelector('.film-play');
+      playButton.hidden = false;
+      playButton.addEventListener('click', () => {
+        film.play().then(() => film.focus({preventScroll: true})).catch(() => {
+          playButton.hidden = true;
+          film.focus();
+        });
+      });
+      film.addEventListener('play', () => {
+        playButton.hidden = true;
+        for (const other of films) {
+          if (other !== film) other.pause();
+        }
+      });
+      film.addEventListener('ended', () => { playButton.hidden = false; });
+    }
+  </script>
+</body>
+</html>

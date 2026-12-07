@@ -1,0 +1,93 @@
+.film-page {
+  padding-block: clamp(20px, 3vw, 42px) clamp(36px, 5vw, 72px);
+}
+.film-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.65fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  padding: clamp(20px, 3.2vw, 48px);
+  border-block: 1px solid var(--line);
+  background: #faf9f6;
+}
+.film-intro {
+  padding-block: clamp(0px, 2vw, 28px);
+}
+.film-intro h1 {
+  max-width: 13ch;
+  font: 500 clamp(38px, 4.65vw, 66px)/1.04 Georgia, serif;
+  text-wrap: balance;
+}
+.film-intro > p:not(.kicker) {
+  margin: 20px 0 26px;
+  max-width: 38ch;
+}
+.film-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 32px);
+}
+.film-gallery figure {
+  margin: 0;
+  min-width: 0;
+}
+.film-player { position: relative; }
+.film-play:not([hidden]) {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: rgba(15,26,38,.85);
+  color: white;
+  cursor: pointer;
+}
+.film-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-block: 8px solid transparent;
+  border-left: 13px solid currentColor;
+}
+.film-play:hover { background: var(--ink); }
+.film-play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.film-gallery video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #161515;
+  border-radius: 2px;
+}
+.film-gallery video:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.film-gallery figcaption { padding-top: 16px; }
+.film-gallery .kicker { margin-bottom: 6px; }
+.film-gallery h2 {
+  font: 500 clamp(23px, 2.1vw, 32px)/1.1 Georgia, serif;
+  margin: 0;
+  text-wrap: balance;
+}
+.film-gallery figcaption > p:last-child {
+  margin: 9px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .film-layout { grid-template-columns: minmax(0, 1fr); }
+  .film-intro { padding: 0; }
+  .film-intro h1 { max-width: 21ch; }
+  .film-intro > p:not(.kicker) { max-width: 57ch; margin: 12px 0 18px; }
+}
+@media (max-width: 580px) {
+  .film-layout { padding: 22px 0; background: white; }
+  .film-gallery { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+  .film-gallery figure { width: min(100%, 370px); justify-self: center; }
+}

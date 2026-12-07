@@ -1,0 +1,45 @@
+.film-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+
+.film-teaser img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.film-teaser-copy {
+  padding: clamp(24px, 4vw, 58px);
+}
+
+.film-teaser h2 {
+  text-wrap: balance;
+}
+
+.showcase .film-teaser p {
+  max-width: 46ch;
+  margin: 0 0 20px;
+  color: #e4e9f0;
+}
+
+.film-teaser .product-link {
+  display: inline-block;
+  padding-block: 8px;
+  color: #fff;
+  text-decoration-color: #dcc086;
+}
+
+.film-teaser .product-link:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  .film-teaser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
