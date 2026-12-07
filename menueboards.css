@@ -117,4 +117,13 @@
   .board-option span {
     padding: 0 3px 5px;
   }
+
+  .board-option:only-child {
+    grid-column: 1 / -1;
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+
+  .board-option:only-child span {
+    padding: 0 4px;
+  }
 }
