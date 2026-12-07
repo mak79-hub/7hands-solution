@@ -42,3 +42,43 @@
 @media(max-width: 760px) {
   .board-feature { grid-template-columns: minmax(0, 1fr); }
 }
+
+.film-teaser.window-film {
+  grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+  grid-template-areas: "film intro" "film benefits";
+  gap: 20px clamp(28px, 5vw, 72px);
+  padding: clamp(20px, 3.2vw, 46px);
+}
+.window-film video {
+  grid-area: film;
+  justify-self: center;
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #10151a;
+}
+.window-film-intro { grid-area: intro; align-self: end; }
+.window-film-benefits { grid-area: benefits; align-self: start; }
+.window-film-intro h2 { max-width: 21ch; margin-bottom: 14px; }
+.showcase .window-film .window-film-intro p { margin: 0; max-width: 55ch; }
+.window-film dl { margin: 0 0 12px; max-width: 58ch; }
+.window-film dt { margin-top: 13px; font-weight: 700; }
+.window-film dt:first-child { margin-top: 0; }
+.window-film dd { margin: 2px 0 0; color: #e4e9f0; line-height: 1.5; }
+.window-film video:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (max-width: 900px) {
+  .film-teaser.window-film {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  }
+}
+@media (max-width: 760px) {
+  .film-teaser.window-film {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "film" "benefits";
+    gap: 20px;
+  }
+  .window-film video { max-width: 310px; }
+}
